@@ -21,10 +21,27 @@ namespace ProjetoLoja2DSA.Controllers
             _usuarioRepositorio = usuarioRepositorio;
         }
 
-
-        //INTERFACE QUE REPRESENTA O RESULTADO DA PÁGINA
-        public IActionResult Index()
+        [HttpGet]
+        //INTERFACE É UMA REPRESENTAÇAO DO RESULTADO (TELA)
+        public IActionResult Login()
         {
+            //RETORNA A PAGINA INDEX
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Login(string email, string senha)
+        {
+            var usuario = _usuarioRepositorio.ObterUsuario(email);
+
+            if (usuario != null && usuario.senha != senha)
+            {
+                return RedirectToAction("Index", "Cliente");
+            }
+            ModelState.AddModelError("", "Email / Senha Inválidos");
+
+
+            //RETORNA A PAGINA INDEX
             return View();
         }
     }
