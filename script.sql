@@ -22,3 +22,6 @@ emailCli varchar(40) not null
 SELECT * FROM Usuario;
 SELECT * FROM Cliente;
 
+-- INSERINDO DADOS NA TABELA
+INSERT INTO Usuario (email, senha) values ('admin', '123456');
+INSERT INTO Usuario (email, senha) values ('admin@gmail.com', '123456');
