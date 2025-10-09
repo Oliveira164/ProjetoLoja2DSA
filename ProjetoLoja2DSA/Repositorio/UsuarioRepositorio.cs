@@ -9,23 +9,33 @@ namespace ProjetoLoja2DSA.Repositorio
         // Declara um campo privado somente leitura para armazenar a string de conexão com o MySQL.
         private readonly string _conexaoMySQL = configuration.GetConnectionString("ConexaoMySQL");
 
-    //Método cadastrar usuário
-    public void AdicionarUsuario(Usuario usuario)
-    {
-        using (var db = new MySqlConnection(_conexaoMySQL))
+        //METODO CADASTRAR USUARIO
+        public void AdicionarUsuario(Usuario usuario)
+        {
+            using (var conexao = new MySqlConnection(_conexaoMySQL))
             {
-                var cmd = db.CreateCommand();
-                cmd.CommandText = "INSERT INTO Usuario (email, senha) values (@email, @senha)";
-                cmd.Parameters.AddWithValue("@email", usuario.Email);
-                cmd.Parameters.AddWithValue("@senha", usuario.Senha);
+                conexao.Open();
+                var cmd = conexao.CreateCommand();
+                // Cria um novo comando SQL para inserir dados na tabela 'cliente'
+                cmd.CommandText = "INSERT INTO Usuario (email,senha) VALUES (@email, @senha)";
+
+                // Adiciona um parâmetro para o email, definindo seu tipo e valor
+                cmd.Parameters.Add("@email", MySqlDbType.VarChar).Value = usuario.Email;
+                // Adiciona um parâmetro para o senha, definindo seu tipo e valor
+                cmd.Parameters.Add("@senha", MySqlDbType.VarChar).Value = usuario.Senha;
+
+                // Executa o comando SQL de inserção e retorna o número de linhas afetadas
                 cmd.ExecuteNonQuery();
+                // Fecha explicitamente a conexão com o banco de dados 
+                conexao.Close();
+
             }
-    }
+        }
 
 
-    //Método buscar todos os usuários
+        //Método buscar todos os usuários
 
-    public Usuario ObterUsuario(string email)
+        public Usuario ObterUsuario(string email)
     {
             // Cria uma nova instância da conexão MySQL dentro de um bloco 'using'.
             using (var conexao = new MySqlConnection(_conexaoMySQL))
