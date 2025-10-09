@@ -9,7 +9,21 @@ namespace ProjetoLoja2DSA.Repositorio
         // Declara um campo privado somente leitura para armazenar a string de conexão com o MySQL.
         private readonly string _conexaoMySQL = configuration.GetConnectionString("ConexaoMySQL");
 
+    //Método cadastrar usuário
+    public void AdicionarUsuario(Usuario usuario)
+    {
+        using (var db = new MySqlConnection(_conexaoMySQL))
+            {
+                var cmd = db.CreateCommand();
+                cmd.CommandText = "INSERT INTO Usuario (email, senha) values (@email, @senha)";
+                cmd.Parameters.AddWithValue("@email", usuario.Email);
+                cmd.Parameters.AddWithValue("@senha", usuario.Senha);
+                cmd.ExecuteNonQuery();
+            }
+    }
 
+
+    //Método buscar todos os usuários
 
     public Usuario ObterUsuario(string email)
     {
